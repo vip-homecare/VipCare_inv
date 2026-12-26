@@ -41,24 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Generate initial sample data
-  // function initDefaultValues() {
-  //   const today = new Date();
-  //   formDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  //   const randomNum = Math.floor(Math.random() * 900) + 100;
-  //   formInvoiceNo.value = `VHC-${today.getFullYear()}-${randomNum}`;
-  //   formCustomerName.value = 'Rajesh Kumar';
-  //   formAddress.value = 'Flat No 4B, Silver Oak Apartment,\nAnnanagar West, Chennai - 600040';
-  //   formPhone.value = '+91 98401 23456';
-  //   formServiceProduct.value = 'Home Deep Cleaning & Sanitization';
-  //   formAmountType.value = 'Cash';
-  //   formGstRate.value = '18';
-  //   invoiceItems = [
-  //     { description: 'Deep House Cleaning Service', qty: '1', rate: '2500' },
-  //     { description: 'Bathroom Sanitization Service', qty: '3', rate: '600' }
-  //   ];
-  //   renderFormItems();
-  //   updatePreview();
-  // }
+  function initDefaultValues() {
+    const today = new Date();
+    formDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    const randomNum = Math.floor(Math.random() * 900) + 100;
+    formInvoiceNo.value = `VHC-${today.getFullYear()}-${randomNum}`;
+    formCustomerName.value = 'Rajesh Kumar';
+    formAddress.value = 'Flat No 4B, Silver Oak Apartment,\nAnnanagar West, Chennai - 600040';
+    formPhone.value = '+91 98401 23456';
+    formServiceProduct.value = 'Home Deep Cleaning & Sanitization';
+    formAmountType.value = 'Cash';
+    formGstRate.value = '18';
+    invoiceItems = [
+      { description: 'Deep House Cleaning Service', qty: '1', rate: '2500' },
+      { description: 'Bathroom Sanitization Service', qty: '3', rate: '600' }
+    ];
+    renderFormItems();
+    updatePreview();
+  }
 
   // Render form items editor
   function renderFormItems() {
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tableBody.innerHTML = '';
     let subTotalPaise = 0;
-    const minimumRows = 12;
+    const minimumRows = 7;
 
     invoiceItems.forEach((item, index) => {
       const qty = Number(item.qty);
