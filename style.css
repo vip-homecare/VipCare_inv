@@ -887,6 +887,8 @@ body {
     color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
+    min-height: 0;
+    -webkit-text-size-adjust: 100%;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -912,12 +914,33 @@ body {
   }
 
   .invoice-container {
-    width: 210mm !important;
-    min-height: 296.8mm;
+    /* Let the invoice fit the printable area, not the physical sheet. */
+    --brand-header-height: 145px;
+    --brand-footer-height: 90px;
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
     box-shadow: none !important;
     border: none !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .invoice-content {
+    display: block;
+    padding: 12px 20px 16px;
+  }
+
+  .invoice-table-container {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .invoice-table td {
+    height: 23px;
+    padding-block: 4px;
+    line-height: 1.25;
   }
 
   .invoice-top-section,
@@ -941,6 +964,6 @@ body {
 
   @page {
     size: A4;
-    margin: 0;
+    margin: 8mm;
   }
 }

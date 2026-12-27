@@ -29,15 +29,15 @@
           </svg>
           Print Invoice
         </button>
-        <button type="button" id="btnReset" class="btn btn-secondary" title="Load sample values">
+        <button type="button" id="btnReset" class="btn btn-secondary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
           </svg>
-          Reset Demo
+          Clear Invoice
         </button>
       </div>
 
-      <form id="invoiceBuilderForm">
+      <form id="invoiceBuilderForm" autocomplete="off">
 
         <!-- SECTION 1: Customer Info -->
         <div class="form-section">
@@ -84,6 +84,7 @@
             <div class="form-group">
               <label for="formAmountType">Amount Type</label>
               <select id="formAmountType">
+                <option value="" selected>Select payment type</option>
                 <option value="Cash">Cash</option>
                 <option value="GPay / PhonePe">GPay / PhonePe</option>
                 <option value="Net Banking">Net Banking</option>
@@ -95,11 +96,12 @@
 
           <div class="form-group">
             <label for="formGstRate">GST Rate (%)</label>
-            <select id="formGstRate">
+            <select id="formGstRate" required>
+              <option value="" selected>Select GST rate</option>
               <option value="0">0% (Exempted)</option>
               <option value="5">5% total (SGST + CGST)</option>
               <option value="12">12% total (SGST + CGST)</option>
-              <option value="18" selected>18% total (SGST + CGST)</option>
+              <option value="18">18% total (SGST + CGST)</option>
               <option value="28">28% total (SGST + CGST)</option>
             </select>
           </div>
@@ -212,17 +214,17 @@
                 <div class="customer-row">
                   <span class="label">Customer Name</span>
                   <span class="label" style="width: 10px;">:</span>
-                  <span id="previewCustomerName" class="value">---</span>
+                  <span id="previewCustomerName" class="value"></span>
                 </div>
                 <div class="customer-row" style="flex-grow: 1;">
                   <span class="label">Address</span>
                   <span class="label" style="width: 10px;">:</span>
-                  <span id="previewAddress" class="value" style="white-space: pre-line;">---</span>
+                  <span id="previewAddress" class="value" style="white-space: pre-line;"></span>
                 </div>
                 <div class="customer-row">
                   <span class="label">Phone No</span>
                   <span class="label" style="width: 10px;">:</span>
-                  <span id="previewPhone" class="value">---</span>
+                  <span id="previewPhone" class="value"></span>
                 </div>
               </div>
             </div>
@@ -231,19 +233,19 @@
             <div class="details-box" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="meta-row">
                 <span class="label">Invoice No</span>
-                <span id="previewInvoiceNo" class="value">---</span>
+                <span id="previewInvoiceNo" class="value"></span>
               </div>
               <div class="meta-row">
                 <span class="label">Date</span>
-                <span id="previewDate" class="value">---</span>
+                <span id="previewDate" class="value"></span>
               </div>
               <div class="meta-row">
                 <span class="label">Service / Product</span>
-                <span id="previewServiceProduct" class="value">---</span>
+                <span id="previewServiceProduct" class="value"></span>
               </div>
               <div class="meta-row">
                 <span class="label">Amount Type</span>
-                <span id="previewAmountType" class="value">---</span>
+                <span id="previewAmountType" class="value"></span>
               </div>
             </div>
 
@@ -271,15 +273,15 @@
               <table class="totals-table">
                 <tr>
                   <td>Sub Total</td>
-                  <td id="subTotalCell">0.00</td>
+                  <td id="subTotalCell"></td>
                 </tr>
                 <tr>
                   <td id="gstRateLabel">GST (%)</td>
-                  <td id="gstAmountCell">0.00</td>
+                  <td id="gstAmountCell"></td>
                 </tr>
                 <tr class="total-row">
                   <td>Total Amount (₹)</td>
-                  <td id="totalAmountCell">0.00</td>
+                  <td id="totalAmountCell"></td>
                 </tr>
               </table>
             </div>

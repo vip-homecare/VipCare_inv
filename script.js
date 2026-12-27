@@ -40,22 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${day}/${month}/${year}`;
   }
 
-  // Generate initial sample data
-  function initDefaultValues() {
-    const today = new Date();
-    formDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    const randomNum = Math.floor(Math.random() * 900) + 100;
-    formInvoiceNo.value = `VHC-${today.getFullYear()}-${randomNum}`;
-    formCustomerName.value = 'Rajesh Kumar';
-    formAddress.value = 'Flat No 4B, Silver Oak Apartment,\nAnnanagar West, Chennai - 600040';
-    formPhone.value = '+91 98401 23456';
-    formServiceProduct.value = 'Home Deep Cleaning & Sanitization';
-    formAmountType.value = 'Cash';
-    formGstRate.value = '18';
-    invoiceItems = [
-      { description: 'Deep House Cleaning Service', qty: '1', rate: '2500' },
-      { description: 'Bathroom Sanitization Service', qty: '3', rate: '600' }
-    ];
+  // Clear the form and its dynamic line items
+  function clearInvoice() {
+    invoiceBuilderForm.reset();
+    invoiceItems = [];
     renderFormItems();
     updatePreview();
   }
@@ -102,20 +90,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Update real-time preview sheet values & calculate arithmetic
   function updatePreview() {
-    previewCustomerName.textContent = formCustomerName.value || '---';
-    previewAddress.textContent = formAddress.value || '---';
-    previewPhone.textContent = formPhone.value || '---';
-    previewInvoiceNo.textContent = formInvoiceNo.value || '---';
-    previewDate.textContent = formatDateString(formDate.value) || '---';
-    previewServiceProduct.textContent = formServiceProduct.value || '---';
-    previewAmountType.textContent = formAmountType.value || '---';
+    previewCustomerName.textContent = formCustomerName.value;
+    previewAddress.textContent = formAddress.value;
+    previewPhone.textContent = formPhone.value;
+    previewInvoiceNo.textContent = formInvoiceNo.value;
+    previewDate.textContent = formatDateString(formDate.value);
+    previewServiceProduct.textContent = formServiceProduct.value;
+    previewAmountType.textContent = formAmountType.value;
 
-    const gstRateVal = parseFloat(formGstRate.value) || 0;
-    gstRateLabel.textContent = `GST (${gstRateVal}%)`;
+    const hasGstRate = formGstRate.value !== '';
+    const gstRateVal = Number(formGstRate.value);
+    gstRateLabel.textContent = hasGstRate ? `GST (${gstRateVal}%)` : 'GST (%)';
 
     tableBody.innerHTML = '';
     let subTotalPaise = 0;
-    const minimumRows = 7;
+    let hasAmounts = false;
+    const minimumRows = 15;
 
     invoiceItems.forEach((item, index) => {
       const qty = Number(item.qty);
@@ -123,7 +113,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const ratePaise = Math.round(rate * 100);
       const amountPaise = Math.round(qty * ratePaise);
       const validAmount = item.qty !== '' && item.rate !== '' && qty >= 1 && rate >= 0 && Number.isSafeInteger(ratePaise) && Number.isSafeInteger(amountPaise);
-      if (validAmount) subTotalPaise += amountPaise;
+      if (validAmount) {
+        subTotalPaise += amountPaise;
+        hasAmounts = true;
+      }
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
@@ -154,15 +147,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const gstPaise = Math.round(subTotalPaise * gstRateVal / 100);
+    const hasTotals = hasAmounts && hasGstRate;
 
-    subTotalCell.textContent = (subTotalPaise / 100).toFixed(2);
-    gstAmountCell.textContent = (gstPaise / 100).toFixed(2);
-    totalAmountCell.textContent = ((subTotalPaise + gstPaise) / 100).toFixed(2);
+    subTotalCell.textContent = hasAmounts ? (subTotalPaise / 100).toFixed(2) : '';
+    gstAmountCell.textContent = hasTotals ? (gstPaise / 100).toFixed(2) : '';
+    totalAmountCell.textContent = hasTotals ? ((subTotalPaise + gstPaise) / 100).toFixed(2) : '';
   }
 
   // Add Row Event
   btnAddItem.addEventListener('click', () => {
-    invoiceItems.push({ description: '', qty: '1', rate: '0' });
+    invoiceItems.push({ description: '', qty: '', rate: '' });
     renderFormItems();
     updatePreview();
 
@@ -184,8 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Reset Trigger
   btnReset.addEventListener('click', () => {
-    if (confirm('Are you sure you want to reset all fields to default sample values?')) {
-      initDefaultValues();
+    if (confirm('Clear all invoice fields and line items?')) {
+      clearInvoice();
     }
   });
 
@@ -219,5 +213,5 @@ document.addEventListener('DOMContentLoaded', () => {
   invoiceBuilderForm.addEventListener('submit', event => event.preventDefault());
 
   // Initialize App
-  initDefaultValues();
+  clearInvoice();
 });
