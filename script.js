@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tableBody.innerHTML = '';
     let subTotalPaise = 0;
     let hasAmounts = false;
-    const minimumRows = 15;
+    const minimumRows = 7;
 
     invoiceItems.forEach((item, index) => {
       const qty = Number(item.qty);
