@@ -1,8 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
   // --- STATE ---
   let invoiceItems = [];
+  let currentDocType = 'invoice'; // 'invoice' or 'quotation'
 
   // --- SELECTORS ---
+  const docTypeTabs = document.querySelectorAll('.doc-type-selector .tab-btn');
+  const formSubtitle = document.getElementById('formSubtitle');
+  const btnPrintText = document.getElementById('btnPrintText');
+  const btnResetText = document.getElementById('btnResetText');
+  const formMetaSectionTitle = document.getElementById('formMetaSectionTitle');
+  const formInvoiceNoLabel = document.getElementById('formInvoiceNoLabel');
+  const previewDocTitle = document.getElementById('previewDocTitle');
+  const previewInvoiceNoLabel = document.getElementById('previewInvoiceNoLabel');
+
   const formCustomerName = document.getElementById('formCustomerName');
   const formAddress = document.getElementById('formAddress');
   const formPhone = document.getElementById('formPhone');
@@ -47,6 +57,51 @@ document.addEventListener('DOMContentLoaded', () => {
     renderFormItems();
     updatePreview();
   }
+
+  // Switch between Invoice and Quotation mode
+  function switchDocType(docType) {
+    currentDocType = docType;
+
+    // Update active class on tab buttons
+    docTypeTabs.forEach(tab => {
+      if (tab.dataset.docType === docType) {
+        tab.classList.add('active');
+      } else {
+        tab.classList.remove('active');
+      }
+    });
+
+    if (docType === 'invoice') {
+      document.title = 'VIP HOME CARE - Invoice Generator';
+      formSubtitle.textContent = 'Premium Invoice Template Builder';
+      btnPrintText.textContent = 'Print Invoice';
+      btnResetText.textContent = 'Clear Invoice';
+      formMetaSectionTitle.textContent = 'Invoice Meta Details';
+      formInvoiceNoLabel.textContent = 'Invoice No';
+      formInvoiceNo.placeholder = 'VHC-XXXX';
+      previewDocTitle.textContent = 'INVOICE';
+      previewInvoiceNoLabel.textContent = 'Invoice No';
+    } else {
+      document.title = 'VIP HOME CARE - Quotation Generator';
+      formSubtitle.textContent = 'Premium Quotation Template Builder';
+      btnPrintText.textContent = 'Print Quotation';
+      btnResetText.textContent = 'Clear Quotation';
+      formMetaSectionTitle.textContent = 'Quotation Meta Details';
+      formInvoiceNoLabel.textContent = 'Quotation No';
+      formInvoiceNo.placeholder = 'VHC-QUOTE-XXXX';
+      previewDocTitle.textContent = 'QUOTATION';
+      previewInvoiceNoLabel.textContent = 'Quotation No';
+    }
+
+    updatePreview();
+  }
+
+  // Bind tab click events
+  docTypeTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      switchDocType(tab.dataset.docType);
+    });
+  });
 
   // Render form items editor
   function renderFormItems() {
@@ -178,21 +233,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Reset Trigger
   btnReset.addEventListener('click', () => {
-    if (confirm('Clear all invoice fields and line items?')) {
+    const docTerm = currentDocType === 'invoice' ? 'invoice' : 'quotation';
+    if (confirm(`Clear all ${docTerm} fields and line items?`)) {
       clearInvoice();
     }
   });
 
   // Print Action
   btnPrint.addEventListener('click', () => {
+    const docTerm = currentDocType === 'invoice' ? 'invoice' : 'quotation';
+
     if (!formCustomerName.value.trim()) {
-      alert('Please fill in at least the Customer Name before printing.');
+      alert(`Please fill in at least the Customer Name before printing.`);
       formCustomerName.focus();
       return;
     }
 
     if (invoiceItems.length === 0) {
-      alert('Please add at least one item to invoice details before printing.');
+      alert(`Please add at least one item to ${docTerm} details before printing.`);
       btnAddItem.focus();
       return;
     }
@@ -213,5 +271,5 @@ document.addEventListener('DOMContentLoaded', () => {
   invoiceBuilderForm.addEventListener('submit', event => event.preventDefault());
 
   // Initialize App
-  clearInvoice();
+  switchDocType('invoice');
 });

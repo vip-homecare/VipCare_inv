@@ -17,7 +17,13 @@
 
       <div class="form-header">
         <h1>VIP <span>HOME CARE</span></h1>
-        <p>Premium Invoice Template Builder</p>
+        <p id="formSubtitle">Premium Invoice Template Builder</p>
+      </div>
+
+      <!-- DOCUMENT TYPE TABS -->
+      <div class="doc-type-selector">
+        <button type="button" class="tab-btn active" data-doc-type="invoice">Invoice Builder</button>
+        <button type="button" class="tab-btn" data-doc-type="quotation">Quotation Builder</button>
       </div>
 
       <div class="action-bar">
@@ -27,13 +33,13 @@
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          Print Invoice
+          <span id="btnPrintText">Print Invoice</span>
         </button>
         <button type="button" id="btnReset" class="btn btn-secondary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
           </svg>
-          Clear Invoice
+          <span id="btnResetText">Clear Invoice</span>
         </button>
       </div>
 
@@ -61,11 +67,11 @@
 
         <!-- SECTION 2: Invoice Metadata -->
         <div class="form-section">
-          <div class="section-title">Invoice Meta Details</div>
+          <div class="section-title" id="formMetaSectionTitle">Invoice Meta Details</div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label for="formInvoiceNo">Invoice No</label>
+              <label for="formInvoiceNo" id="formInvoiceNoLabel">Invoice No</label>
               <input type="text" id="formInvoiceNo" placeholder="VHC-XXXX">
             </div>
 
@@ -202,7 +208,7 @@
 
           <!-- INVOICE Main Title pill -->
           <div class="invoice-title-row">
-            <div class="invoice-title-pill">INVOICE</div>
+            <div class="invoice-title-pill" id="previewDocTitle">INVOICE</div>
           </div>
 
           <!-- Customer details & Invoice metadata grid -->
@@ -232,7 +238,7 @@
             <!-- Right: Invoice Metadata Box -->
             <div class="details-box" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="meta-row">
-                <span class="label">Invoice No</span>
+                <span class="label" id="previewInvoiceNoLabel">Invoice No</span>
                 <span id="previewInvoiceNo" class="value"></span>
               </div>
               <div class="meta-row">
